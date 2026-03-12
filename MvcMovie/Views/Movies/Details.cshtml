@@ -1,0 +1,27 @@
+@model MvcMovie.Models.Movie
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h1>Movie Details</h1>
+
+<dl>
+    <dt>@Html.DisplayNameFor(m => m.Title)</dt>
+    <dd>@Html.DisplayFor(m => m.Title)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.ReleaseDate)</dt>
+    <dd>@Html.DisplayFor(m => m.ReleaseDate)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Genre)</dt>
+    <dd>@Html.DisplayFor(m => m.Genre)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Price)</dt>
+    <dd>@Html.DisplayFor(m => m.Price)</dd>
+
+    <dt>@Html.DisplayNameFor(m => m.Rating)</dt>
+    <dd>@Html.DisplayFor(m => m.Rating)</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model?.Id">Edit</a> |
+<a asp-action="Index">Back to List</a>

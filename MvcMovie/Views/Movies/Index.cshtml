@@ -1,0 +1,76 @@
+@model IEnumerable<MvcMovie.Models.Movie>
+
+@{
+    ViewData["Title"] = "My Movies";
+}
+
+<!-- ── PAGE HEADING (changed from "Index" to "My Movies") ── -->
+<h1>My Movies</h1>
+
+<!-- ── SEARCH FORM ─────────────────────────────────────── -->
+<form asp-action="Index" method="get">
+    <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:20px;">
+
+        <!-- Title search -->
+        <input type="text" name="searchString"
+               value="@ViewBag.CurrentFilter"
+               placeholder="Search by title..." />
+
+        <select name="movieGenre">
+            <option value="">-- All Genres --</option>
+            @foreach (var genre in (SelectList)ViewBag.GenreList)
+            {
+                if (genre.Value == ViewBag.CurrentGenre as string)
+                {
+                    <option value="@genre.Value" selected>@genre.Text</option>
+                }
+                else
+                {
+                    <option value="@genre.Value">@genre.Text</option>
+                }
+            }
+        </select>
+
+        <!-- ── YEAR FILTER (assignment requirement) ──────── -->
+        <input type="number" name="searchYear"
+               value="@ViewBag.SearchYear"
+               placeholder="Year (or newer)..."
+               min="1900" max="2100" />
+
+        <button type="submit">Filter</button>
+        <a asp-action="Index">Clear</a>
+    </div>
+</form>
+
+<!-- ── MOVIE TABLE ──────────────────────────────────────── -->
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.ReleaseDate)</th>
+            <th>@Html.DisplayNameFor(model => model.Genre)</th>
+            <th>@Html.DisplayNameFor(model => model.Price)</th>
+            <th>@Html.DisplayNameFor(model => model.Rating)</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.Title)</td>
+                <td>@Html.DisplayFor(modelItem => item.ReleaseDate)</td>
+                <td>@Html.DisplayFor(modelItem => item.Genre)</td>
+                <td>@Html.DisplayFor(modelItem => item.Price)</td>
+                <td>@Html.DisplayFor(modelItem => item.Rating)</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                    <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Create">Add New Movie</a>
